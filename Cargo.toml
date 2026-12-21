@@ -6,5 +6,8 @@ publish = false
 description = "Female Gender Mod, ported from Fabric to a Horizon native mod by horizon-port."
 
 # The mod's logic and its tests: the same file the bundle adds to the game.
+
 [lib]
 path = "mixins/female_gender_mod/runtime.rs"
+crate-type = ["cdylib"]
+
