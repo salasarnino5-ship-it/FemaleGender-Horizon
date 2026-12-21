@@ -1,30 +1,36 @@
-name: Descomprimir y Compilar Mod
-on: [workflow_dispatch]
-permissions:
-  contents: write
+name: Compilar Mod Android
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - name: Descomprimir proyecto
-        run: |
-          unzip -o FemaleGender-Horizon.zip -d extracted
-          if [ -d "extracted/FemaleGender-Horizon" ]; then
-            cp -rn extracted/FemaleGender-Horizon/* .
-          else
-            cp -rn extracted/* .
-          fi
-          rm -rf extracted FemaleGender-Horizon.zip
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git add -A
-          git commit -m "Descomprimir archivos" || true
-          git push || true
-      - name: Instalar Rust y Android NDK
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Rust para Android
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android
-      - name: Probar compilacion Android
-        run: |
-          cargo check --target aarch64-linux-android || true
+
+      - name: Configurar Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r26d
+
+      - name: Instalar cargo-ndk
+        run: cargo install cargo-ndk
+
+      - name: Compilar librería (.so) para Android
+        run: cargo ndk -t arm64-v8a -o ./output build --release
+
+      - name: Subir archivo compilado (.so)
+        uses: actions/upload-artifact@v4
+        with:
+          name: FemaleGender-Horizon-arm64
+          path: output/arm64-v8a/*.so
