@@ -1,0 +1,2627 @@
+{
+  "id": "female_gender_mod",
+  "name": "Female Gender Mod",
+  "version": "5.1.1",
+  "jar": "Female-Gender-Mod-5.1.1+mc26.3-fabric.jar",
+  "verdict": "Partly convertible",
+  "counts": {
+    "auto": 7,
+    "content": 2,
+    "needs-mapping": 10,
+    "needs-translation": 11,
+    "unsupported": 11
+  },
+  "intermediary": false,
+  "entrypoints": {
+    "main": [
+      "com.wildfire.fabric.common.WildfireGenderFabric"
+    ],
+    "client": [
+      "com.wildfire.fabric.client.WildfireGenderClientFabric"
+    ],
+    "modmenu": [
+      "com.wildfire.fabric.client.compat.ModMenuIntegration"
+    ],
+    "fabric-datagen": [
+      "com.wildfire.fabric.datagen.WildfireGenderDataGenerator"
+    ]
+  },
+  "features": [
+    {
+      "category": "access",
+      "in": "female_gender_mod.classtweaker",
+      "detail": "access widener (opens private game fields)",
+      "horizon": null,
+      "status": "needs-translation",
+      "note": "Native helpers already see the game's fields, once each field is mapped."
+    },
+    {
+      "category": "class",
+      "in": "com/wildfire/client/gui/FakeGUIPlayer$GUIMannequin",
+      "detail": "extends ClientMannequin",
+      "horizon": null,
+      "status": "needs-translation",
+      "note": "No mapping for this superclass yet."
+    },
+    {
+      "category": "class",
+      "in": "com/wildfire/client/gui/WildfireButton",
+      "detail": "extends Button",
+      "horizon": null,
+      "status": "needs-translation",
+      "note": "No mapping for this superclass yet."
+    },
+    {
+      "category": "class",
+      "in": "com/wildfire/client/gui/WildfireSlider",
+      "detail": "extends AbstractWidget",
+      "horizon": null,
+      "status": "needs-translation",
+      "note": "No mapping for this superclass yet."
+    },
+    {
+      "category": "class",
+      "in": "com/wildfire/client/gui/screen/BaseWildfireScreen",
+      "detail": "extends Screen",
+      "horizon": null,
+      "status": "needs-translation",
+      "note": "No general screen hook; simple option pages can use the settings hook."
+    },
+    {
+      "category": "mixin",
+      "in": "com/wildfire/client/mixins/LivingEntityMixin.playGenderHurtSound",
+      "detail": "@Inject(INVOKE) on LivingEntity.handleDamageEvent at Lnet/minecraft/world/entity/LivingEntity;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V",
+      "horizon": "BEFORE_CALL",
+      "status": "needs-mapping",
+      "note": "Only whole statements, plain let initializers and block tails can be selected. No Horizon function known for LivingEntity.handleDamageEvent: run `match`. The call it hooks (LivingEntity.playSound) isn't mapped to a Rust function yet."
+    },
+    {
+      "category": "class",
+      "in": "com/wildfire/client/render/BreastModel",
+      "detail": "extends Model",
+      "horizon": null,
+      "status": "needs-translation",
+      "note": "No mapping for this superclass yet."
+    },
+    {
+      "category": "class",
+      "in": "com/wildfire/client/render/GenderLayer",
+      "detail": "extends RenderLayer",
+      "horizon": null,
+      "status": "needs-translation",
+      "note": "No mapping for this superclass yet."
+    },
+    {
+      "category": "class",
+      "in": "com/wildfire/client/resources/GenderArmorResourceManager",
+      "detail": "extends SimpleJsonResourceReloadListener",
+      "horizon": null,
+      "status": "needs-translation",
+      "note": "No mapping for this superclass yet."
+    },
+    {
+      "category": "class",
+      "in": "com/wildfire/common/config/enums/SyncVerbosity$SyncVerbosityArgumentType",
+      "detail": "extends StringRepresentableArgument",
+      "horizon": null,
+      "status": "needs-translation",
+      "note": "No mapping for this superclass yet."
+    },
+    {
+      "category": "mixin",
+      "in": "com/wildfire/common/mixins/ArmorStandMixin.attachBreastData",
+      "detail": "@ModifyArg(INVOKE) on ArmorStand.swapItem at Lnet/minecraft/world/entity/decoration/ArmorStand;setItemSlot(Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/item/ItemStack;)V",
+      "horizon": "MODIFY_ARG",
+      "status": "needs-mapping",
+      "note": "No Horizon function known for ArmorStand.swapItem: run `match`. The call it hooks (ArmorStand.setItemSlot) isn't mapped to a Rust function yet."
+    },
+    {
+      "category": "mixin",
+      "in": "com/wildfire/common/mixins/ArmorStandMixin.removeBreastDataOnReplace",
+      "detail": "@ModifyArg(INVOKE) on ArmorStand.swapItem at Lnet/minecraft/world/entity/player/Player;setItemInHand(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;)V",
+      "horizon": "MODIFY_ARG",
+      "status": "needs-mapping",
+      "note": "No Horizon function known for ArmorStand.swapItem: run `match`. The call it hooks (Player.setItemInHand) isn't mapped to a Rust function yet."
+    },
+    {
+      "category": "mixin",
+      "in": "com/wildfire/common/mixins/ArmorStandMixin.removeBreastDataOnBreak",
+      "detail": "@ModifyArg(INVOKE) on ArmorStand.brokenByAnything at Lnet/minecraft/world/level/block/Block;popResource(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)V",
+      "horizon": "MODIFY_ARG",
+      "status": "needs-mapping",
+      "note": "No Horizon function known for ArmorStand.brokenByAnything: run `match`. The call it hooks (Block.popResource) isn't mapped to a Rust function yet."
+    },
+    {
+      "category": "content",
+      "in": "com/wildfire/fabric/client/FabricClientHelper",
+      "detail": "registers blocks or items in code",
+      "horizon": "content mod (.hmod)",
+      "status": "content",
+      "note": "Registration and properties: horizon-port-pack carries them as a content mod."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/client/WildfireGenderClientFabric",
+      "detail": "ClientCommandRegistrationCallback.EVENT",
+      "horizon": "hook `command`",
+      "status": "auto",
+      "note": "The Fabric API layer's command engine runs the Brigadier tree: literals, integer/long/float/double/bool/string arguments with bounds, executes; requires and suggests are left out."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/client/WildfireGenderClientFabric",
+      "detail": "KeyMappingHelper.registerKeyMapping",
+      "horizon": "hook `key`",
+      "status": "auto",
+      "note": "Mojang-named variant of KeyBindingHelper."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/client/WildfireGenderClientFabric",
+      "detail": "ClientTickEvents.END_CLIENT_TICK",
+      "horizon": "hook `tick`",
+      "status": "auto",
+      "note": "The Fabric API layer (jfabricapi.rs) runs START_CLIENT_TICK, then the level ticks (START/END_LEVEL_TICK, while in a world), then END_CLIENT_TICK, from Horizon's tick hook, in the window's Game only."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/client/WildfireGenderClientFabric",
+      "detail": "ClientPlayConnectionEvents.DISCONNECT",
+      "horizon": "hook `tick`",
+      "status": "auto",
+      "note": "The Fabric API layer runs JOIN on the window's first tick with a player after none, DISCONNECT on the first tick without one after."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/client/WildfireGenderClientFabric",
+      "detail": "ClientPlayConnectionEvents.JOIN",
+      "horizon": "hook `tick`",
+      "status": "auto",
+      "note": "The Fabric API layer runs JOIN on the window's first tick with a player after none, DISCONNECT on the first tick without one after."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/client/WildfireGenderClientFabric",
+      "detail": "HudElementRegistry.attachElementAfter",
+      "horizon": "hook `hud`",
+      "status": "auto",
+      "note": null
+    },
+    {
+      "category": "class",
+      "in": "com/wildfire/fabric/client/compat/ModMenuIntegration$NotInWorldScreen",
+      "detail": "extends ConfirmScreen",
+      "horizon": null,
+      "status": "needs-translation",
+      "note": "No mapping for this superclass yet."
+    },
+    {
+      "category": "mixin",
+      "in": "com/wildfire/fabric/client/mixins/AvatarRendererMixin.forceLabel",
+      "detail": "@ModifyReturnValue(RETURN) on AvatarRenderer.shouldShowName",
+      "horizon": "RETURN",
+      "status": "needs-mapping",
+      "note": "No Horizon function known for AvatarRenderer.shouldShowName: run `match`."
+    },
+    {
+      "category": "mixin",
+      "in": "com/wildfire/fabric/client/mixins/AvatarRendererMixin.renderNametag",
+      "detail": "@Inject(INVOKE) on AvatarRenderer.submitNameDisplay at Lcom/mojang/blaze3d/vertex/PoseStack;pushPose()V",
+      "horizon": "AFTER_CALL",
+      "status": "needs-mapping",
+      "note": "No Horizon function known for AvatarRenderer.submitNameDisplay: run `match`. The call it hooks (PoseStack.pushPose) isn't mapped to a Rust function yet."
+    },
+    {
+      "category": "mixin",
+      "in": "com/wildfire/fabric/client/mixins/EntityRendererMixin.captureEntityRenderState",
+      "detail": "@Inject(TAIL) on EntityRenderer.createRenderState",
+      "horizon": "RETURN",
+      "status": "needs-mapping",
+      "note": "Horizon has no TAIL: RETURN runs at every exit, early ones too. No Horizon function known for EntityRenderer.createRenderState: run `match`."
+    },
+    {
+      "category": "mixin",
+      "in": "com/wildfire/fabric/client/mixins/ItemStackMixin.appendPhysicsStats",
+      "detail": "@WrapOperation(INVOKE) on ItemStack.addAttributeTooltips at Lnet/minecraft/world/item/ItemStack;forEachModifier(Lnet/minecraft/world/entity/EquipmentSlotGroup;Lorg/apache/commons/lang3/function/TriConsumer;)V",
+      "horizon": "WRAP_OPERATION",
+      "status": "needs-mapping",
+      "note": "No Horizon function known for ItemStack.addAttributeTooltips: run `match`. The call it hooks (ItemStack.forEachModifier) isn't mapped to a Rust function yet."
+    },
+    {
+      "category": "mixin",
+      "in": "com/wildfire/fabric/client/mixins/LivingEntityMixin.onTick",
+      "detail": "@Inject(TAIL) on LivingEntity.tick",
+      "horizon": "RETURN",
+      "status": "needs-mapping",
+      "note": "Horizon has no TAIL: RETURN runs at every exit, early ones too. No Horizon function known for LivingEntity.tick: run `match`."
+    },
+    {
+      "category": "mixin",
+      "in": "com/wildfire/fabric/client/mixins/accessors/SessionServiceAccessor.getDiscoveryService",
+      "detail": "@Accessor on MinecraftServicesSessionService.discoveryService",
+      "horizon": "GET",
+      "status": "needs-mapping",
+      "note": "A [[bridge]] GET (SET for a setter) on the Rust struct's field. No Horizon function known for MinecraftServicesSessionService.discoveryService: run `match`."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/WildfireGenderFabric",
+      "detail": "CommandRegistrationCallback.EVENT",
+      "horizon": "hook `command`",
+      "status": "needs-translation",
+      "note": "Server commands. Horizon's command hook is client-side."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/networking/FabricNetworking",
+      "detail": "ServerPlayNetworking.canSend",
+      "horizon": null,
+      "status": "unsupported",
+      "note": "Custom packets aren't supported."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/networking/FabricNetworking",
+      "detail": "ClientPlayNetworking.canSend",
+      "horizon": null,
+      "status": "unsupported",
+      "note": "Custom packets aren't supported."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/networking/FabricNetworking",
+      "detail": "ServerPlayNetworking.send",
+      "horizon": null,
+      "status": "unsupported",
+      "note": "Custom packets aren't supported."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/networking/FabricNetworking",
+      "detail": "ClientPlayNetworking.send",
+      "horizon": null,
+      "status": "unsupported",
+      "note": "Custom packets aren't supported."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/networking/FabricSync",
+      "detail": "ClientPlayConnectionEvents.INIT",
+      "horizon": "hook `tick`",
+      "status": "auto",
+      "note": "The Fabric API layer runs JOIN on the window's first tick with a player after none, DISCONNECT on the first tick without one after."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/networking/FabricSync",
+      "detail": "PayloadTypeRegistry.serverboundPlay",
+      "horizon": null,
+      "status": "unsupported",
+      "note": "Horizon speaks the vanilla protocol; custom packets aren't supported."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/networking/FabricSync",
+      "detail": "PayloadTypeRegistry.register",
+      "horizon": null,
+      "status": "unsupported",
+      "note": "Horizon speaks the vanilla protocol; custom packets aren't supported."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/networking/FabricSync",
+      "detail": "PayloadTypeRegistry.clientboundPlay",
+      "horizon": null,
+      "status": "unsupported",
+      "note": "Horizon speaks the vanilla protocol; custom packets aren't supported."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/networking/FabricSync",
+      "detail": "PayloadTypeRegistry.serverboundConfiguration",
+      "horizon": null,
+      "status": "unsupported",
+      "note": "Horizon speaks the vanilla protocol; custom packets aren't supported."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/networking/FabricSync",
+      "detail": "PayloadTypeRegistry.clientboundConfiguration",
+      "horizon": null,
+      "status": "unsupported",
+      "note": "Horizon speaks the vanilla protocol; custom packets aren't supported."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/networking/FabricSync",
+      "detail": "ClientPlayNetworking.registerReceiver",
+      "horizon": null,
+      "status": "unsupported",
+      "note": "Custom packets aren't supported."
+    },
+    {
+      "category": "event",
+      "in": "com/wildfire/fabric/common/networking/FabricSync",
+      "detail": "ServerPlayNetworking.registerReceiver",
+      "horizon": null,
+      "status": "unsupported",
+      "note": "Custom packets aren't supported."
+    },
+    {
+      "category": "content",
+      "in": "jar resources",
+      "detail": "69 asset files, 0 data files",
+      "horizon": "content mod (.hmod)",
+      "status": "content",
+      "note": "Recipes, loot, tags, models, textures, worldgen: horizon-port-pack carries these."
+    }
+  ],
+  "mappedCalls": [
+    {
+      "java": "net/minecraft/client/KeyMapping#<init>",
+      "kind": "method",
+      "uses": 1,
+      "horizon": "`self.native_mod_key(MOD_ID, name, default)`"
+    },
+    {
+      "java": "net/minecraft/client/KeyMapping#consumeClick",
+      "kind": "method",
+      "uses": 1,
+      "horizon": "`key == self.native_mod_key(..) && pressed, in the key hook`"
+    },
+    {
+      "java": "net/minecraft/client/KeyMapping#isDown",
+      "kind": "method",
+      "uses": 1,
+      "horizon": "`self.native_mapping(name) for vanilla keys; track key hook presses for the mod's own`"
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#font",
+      "kind": "field",
+      "uses": 3,
+      "horizon": "`(implicit)`"
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#getInstance",
+      "kind": "method",
+      "uses": 18,
+      "horizon": "`self`"
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#player",
+      "kind": "field",
+      "uses": 13,
+      "horizon": "`self.native_player()`"
+    },
+    {
+      "java": "net/minecraft/client/gui/Font#width",
+      "kind": "method",
+      "uses": 6,
+      "horizon": "`self.native_text_width(text)`"
+    },
+    {
+      "java": "net/minecraft/core/Registry#registerForHolder",
+      "kind": "method",
+      "uses": 1,
+      "horizon": "content"
+    }
+  ],
+  "unmappedCalls": [
+    {
+      "java": "com/mojang/authlib/services/MinecraftServicesSessionService#discoveryService",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "com/mojang/blaze3d/platform/InputConstants#UNKNOWN",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "com/mojang/blaze3d/platform/InputConstants$Key#getValue",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "com/mojang/blaze3d/platform/Window#getScreenWidth",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "com/mojang/blaze3d/platform/cursor/CursorTypes#NOT_ALLOWED",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "com/mojang/blaze3d/platform/cursor/CursorTypes#POINTING_HAND",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "com/mojang/blaze3d/platform/cursor/CursorTypes#RESIZE_EW",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "com/mojang/blaze3d/vertex/PoseStack#last",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "com/mojang/blaze3d/vertex/PoseStack#popPose",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "com/mojang/blaze3d/vertex/PoseStack#pushPose",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "com/mojang/blaze3d/vertex/PoseStack#rotateDegrees",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "com/mojang/blaze3d/vertex/PoseStack#scale",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "com/mojang/blaze3d/vertex/PoseStack#translate",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "com/mojang/blaze3d/vertex/PoseStack$Pose#normal",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "com/mojang/blaze3d/vertex/PoseStack$Pose#pose",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "com/mojang/blaze3d/vertex/PoseStack$Pose#rotate",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "com/mojang/blaze3d/vertex/VertexConsumer#addVertex",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/ChatFormatting#BLUE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/ChatFormatting#GRAY",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/ChatFormatting#GREEN",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/ChatFormatting#LIGHT_PURPLE",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/ChatFormatting#RESET",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/ChatFormatting#UNDERLINE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/ChatFormatting#WHITE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/Optionull#map",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/Optionull#mapOrDefault",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/TracingExecutor#forName",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/KeyMapping#getTranslatedKeyMessage",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/KeyMapping$Category#register",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#crosshairPickEntity",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#execute",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#getConnection",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#getEntityRenderDispatcher",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#getSoundManager",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#getUser",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#getWindow",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#gui",
+      "kind": "field",
+      "uses": 11
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#hasControlDown",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#hasShiftDown",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#isLocalServer",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#level",
+      "kind": "field",
+      "uses": 6
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#options",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#playerSkinRenderCache",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#schedule",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/Minecraft#services",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/Options#keyPlayerList",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/User#getAccessToken",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/User#getName",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/User#getProfileId",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/entity/ClientAvatarEntity#getSkin",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/entity/ClientMannequin#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/entity/ClientMannequin#setSkin",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/Font#isBidirectional",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/gui/Font#split",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/client/gui/Gui#hud",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/gui/Gui#screen",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/client/gui/Gui#setScreen",
+      "kind": "method",
+      "uses": 6
+    },
+    {
+      "java": "net/minecraft/client/gui/Gui#toastManager",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/GuiGraphicsExtractor#blit",
+      "kind": "method",
+      "uses": 5
+    },
+    {
+      "java": "net/minecraft/client/gui/GuiGraphicsExtractor#blitSprite",
+      "kind": "method",
+      "uses": 5
+    },
+    {
+      "java": "net/minecraft/client/gui/GuiGraphicsExtractor#disableScissor",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/GuiGraphicsExtractor#enableScissor",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/GuiGraphicsExtractor#fill",
+      "kind": "method",
+      "uses": 4
+    },
+    {
+      "java": "net/minecraft/client/gui/GuiGraphicsExtractor#guiWidth",
+      "kind": "method",
+      "uses": 4
+    },
+    {
+      "java": "net/minecraft/client/gui/GuiGraphicsExtractor#pose",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/GuiGraphicsExtractor#requestCursor",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/gui/GuiGraphicsExtractor#setComponentTooltipForNextFrame",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/GuiGraphicsExtractor#setTooltipForNextFrame",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/GuiGraphicsExtractor#text",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/gui/Hud#getTabList",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/gui/components/AbstractWidget#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/AbstractWidget#active",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/gui/components/AbstractWidget#keyPressed",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/AbstractWidget#keyReleased",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/Button#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/Button#active",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/Button#builder",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/Button#setMessage",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/Button$Builder#build",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/PlayerTabOverlay#footer",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/PlayerTabOverlay#getNameForDisplay",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/PlayerTabOverlay#getPlayerInfos",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/PlayerTabOverlay#header",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/PlayerTabOverlay#visible",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/gui/components/Tooltip#create",
+      "kind": "method",
+      "uses": 5
+    },
+    {
+      "java": "net/minecraft/client/gui/components/WidgetTooltipHolder#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/WidgetTooltipHolder#refreshTooltipForNextRenderPass",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/WidgetTooltipHolder#set",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/debug/DebugScreenDisplayer#addToGroup",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/client/gui/components/debug/DebugScreenEntries#register",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/toasts/Toast$Visibility#HIDE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/toasts/Toast$Visibility#SHOW",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/components/toasts/ToastManager#addToast",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/layouts/LinearLayout#addChild",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/narration/NarratedElementType#TITLE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/narration/NarratedElementType#USAGE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/narration/NarrationElementOutput#add",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/navigation/ScreenRectangle#empty",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/screens/ConfirmScreen#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/screens/Screen#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/screens/Screen#init",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/gui/screens/inventory/InventoryScreen#extractEntityInInventoryFollowsMouse",
+      "kind": "method",
+      "uses": 4
+    },
+    {
+      "java": "net/minecraft/client/gui/screens/inventory/InventoryScreen#extractRenderState",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/input/KeyEvent#key",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/input/MouseButtonEvent#button",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/input/MouseButtonEvent#x",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/input/MouseButtonEvent#y",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/model/HumanoidModel#body",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/model/HumanoidModel#createMesh",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/model/HumanoidModel#root",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/model/Model#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/model/geom/ModelPart#translateAndRotate",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/model/geom/builders/CubeDeformation#NONE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/model/geom/builders/MeshDefinition#getRoot",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/model/geom/builders/PartDefinition#bake",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/model/geom/builders/PartDefinition#clearRecursively",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/multiplayer/ClientLevel#getScoreboard",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/multiplayer/ClientPacketListener#getConnection",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/client/multiplayer/ClientPacketListener#getListedOnlinePlayers",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/multiplayer/ClientPacketListener#getOnlinePlayers",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/multiplayer/ClientPacketListener#onlineMode",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/multiplayer/PlayerInfo#getProfile",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/multiplayer/PlayerInfo#getTeam",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/player/LocalPlayer#autoJumpTime",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/player/LocalPlayer#connection",
+      "kind": "field",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/client/player/LocalPlayer#getUUID",
+      "kind": "method",
+      "uses": 8
+    },
+    {
+      "java": "net/minecraft/client/renderer/OrderedSubmitNodeCollector#submitModel",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/RenderPipelines#GUI_TEXTURED",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/SubmitNodeCollector#order",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/SubmitNodeCollector#submitModel",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/SubmitNodeCollector#submitNameTag",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/EntityRenderDispatcher#getRenderer",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/EntityRenderer#createRenderState",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/EntityRendererProvider$Context#getEquipmentRenderer",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/LivingEntityRenderer#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/LivingEntityRenderer#getOverlayCoords",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/LivingEntityRenderer#getRenderType",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/LivingEntityRenderer#isBodyVisible",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer#renderLayers",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/layers/HumanoidArmorLayer#shouldRender",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/layers/RenderLayer#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/player/AvatarRenderer#shouldShowName",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/player/AvatarRenderer#submitNameDisplay",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/AvatarRenderState#isDiscrete",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/AvatarRenderState#lightCoords",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/AvatarRenderState#nameTagAttachment",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/AvatarRenderState#showExtraEars",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/AvatarRenderState#showJacket",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/HumanoidRenderState#ageInTicks",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/HumanoidRenderState#ageScale",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/HumanoidRenderState#appearsGlowing",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/HumanoidRenderState#chestEquipment",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/HumanoidRenderState#entityType",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/HumanoidRenderState#getData",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/HumanoidRenderState#isBaby",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/HumanoidRenderState#isInvisibleToPlayer",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/HumanoidRenderState#outlineColor",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/HumanoidRenderState#setData",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/LivingEntityRenderState#boundingBoxHeight",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/LivingEntityRenderState#boundingBoxWidth",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/LivingEntityRenderState#isUpsideDown",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/entity/state/LivingEntityRenderState#scale",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/rendertype/RenderTypes#entityCutout",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/renderer/texture/OverlayTexture#NO_OVERLAY",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/resources/model/EquipmentClientInfo$LayerType#HUMANOID",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/resources/model/EquipmentClientInfo$LayerType#HUMANOID_BABY",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/resources/sounds/SimpleSoundInstance#forUI",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/client/sounds/SoundManager#play",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/commands/CommandSourceStack#getPlayerOrException",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/commands/CommandSourceStack#getServer",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/commands/CommandSourceStack#permissions",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/commands/CommandSourceStack#sendFailure",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/commands/CommandSourceStack#sendSuccess",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/commands/CommandSourceStack#sendSystemMessage",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/commands/Commands#argument",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/commands/Commands#literal",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/commands/SharedSuggestionProvider#suggest",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/commands/arguments/EntityArgument#entity",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/commands/arguments/EntityArgument#getEntity",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/commands/arguments/StringRepresentableArgument#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/ClientAsset$Texture#texturePath",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/Holder#value",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/Registry#getOrThrow",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/RegistryAccess#lookupOrThrow",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/UUIDUtil#STREAM_CODEC",
+      "kind": "field",
+      "uses": 4
+    },
+    {
+      "java": "net/minecraft/core/Vec3i#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/Vec3i#getX",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/Vec3i#getY",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/Vec3i#getZ",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/component/DataComponents#CUSTOM_DATA",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/core/component/DataComponents#ENCHANTMENT_GLINT_OVERRIDE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/component/DataComponents#EQUIPPABLE",
+      "kind": "field",
+      "uses": 6
+    },
+    {
+      "java": "net/minecraft/core/component/DataComponents#TRIM",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/registries/BuiltInRegistries#SOUND_EVENT",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/registries/Registries#TRIM_MATERIAL",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/core/registries/Registries#TRIM_PATTERN",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/data/DataProvider#saveStable",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/data/PackOutput#createPathProvider",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/data/PackOutput$PathProvider#json",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/data/PackOutput$Target#RESOURCE_PACK",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/nbt/CompoundTag#contains",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/nbt/CompoundTag#getCompound",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/nbt/CompoundTag#remove",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/nbt/CompoundTag#store",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/nbt/NbtOps#INSTANCE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/Connection#getPacketContext",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/CommonComponents#ELLIPSIS",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/CommonComponents#EMPTY",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/CommonComponents#GUI_NO",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/CommonComponents#GUI_OK",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/CommonComponents#GUI_YES",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/CommonComponents#NEW_LINE",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/network/chat/CommonComponents#SPACE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/Component#copy",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/network/chat/Component#empty",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/Component#getString",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/Component#getVisualOrderText",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/Component#literal",
+      "kind": "method",
+      "uses": 7
+    },
+    {
+      "java": "net/minecraft/network/chat/Component#translatable",
+      "kind": "method",
+      "uses": 8
+    },
+    {
+      "java": "net/minecraft/network/chat/Component#translatableWithFallback",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/network/chat/ComponentUtils#formatList",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/network/chat/MutableComponent#append",
+      "kind": "method",
+      "uses": 6
+    },
+    {
+      "java": "net/minecraft/network/chat/MutableComponent#getVisualOrderText",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/MutableComponent#withColor",
+      "kind": "method",
+      "uses": 9
+    },
+    {
+      "java": "net/minecraft/network/chat/MutableComponent#withStyle",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/network/chat/Style#withBold",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/Style#withItalic",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/Style#withUnderlined",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/network/chat/TextColor#AQUA",
+      "kind": "field",
+      "uses": 4
+    },
+    {
+      "java": "net/minecraft/network/chat/TextColor#BLUE",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/network/chat/TextColor#DARK_GRAY",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/TextColor#DARK_PURPLE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/TextColor#GOLD",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/network/chat/TextColor#GRAY",
+      "kind": "field",
+      "uses": 5
+    },
+    {
+      "java": "net/minecraft/network/chat/TextColor#GREEN",
+      "kind": "field",
+      "uses": 5
+    },
+    {
+      "java": "net/minecraft/network/chat/TextColor#LIGHT_PURPLE",
+      "kind": "field",
+      "uses": 8
+    },
+    {
+      "java": "net/minecraft/network/chat/TextColor#RED",
+      "kind": "field",
+      "uses": 7
+    },
+    {
+      "java": "net/minecraft/network/chat/TextColor#WHITE",
+      "kind": "field",
+      "uses": 5
+    },
+    {
+      "java": "net/minecraft/network/chat/TextColor#fromRgb",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/chat/TextColor#getValue",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/network/chat/numbers/StyledFormat#PLAYER_LIST_DEFAULT",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/codec/ByteBufCodecs#BOOL",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/codec/ByteBufCodecs#FLOAT",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/codec/ByteBufCodecs#STRING_UTF8",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/codec/ByteBufCodecs#VAR_INT",
+      "kind": "field",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/network/codec/ByteBufCodecs#collection",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/codec/ByteBufCodecs#idMapper",
+      "kind": "method",
+      "uses": 4
+    },
+    {
+      "java": "net/minecraft/network/codec/ByteBufCodecs#map",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/codec/StreamCodec#apply",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/network/codec/StreamCodec#composite",
+      "kind": "method",
+      "uses": 11
+    },
+    {
+      "java": "net/minecraft/network/codec/StreamCodec#decode",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/network/codec/StreamCodec#encode",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/network/codec/StreamCodec#map",
+      "kind": "method",
+      "uses": 4
+    },
+    {
+      "java": "net/minecraft/network/protocol/common/custom/CustomPacketPayload$Type#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/resources/FileToIdConverter#json",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/resources/Identifier#fromNamespaceAndPath",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/resources/Identifier#toLanguageKey",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/resources/Identifier#toString",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/resources/Identifier#withDefaultNamespace",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/resources/ResourceKey#identifier",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/server/MinecraftServer#getPlayerList",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/Services#sessionService",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/server/level/ServerLevel#addFreshEntity",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/level/ServerLevel#getEntity",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/level/ServerPlayer#connection",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/level/ServerPlayer#equals",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/level/ServerPlayer#getBlockX",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/level/ServerPlayer#getBlockY",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/level/ServerPlayer#getBlockZ",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/level/ServerPlayer#getUUID",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/level/ServerPlayer#level",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/server/level/ServerPlayer#permissions",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/level/ServerPlayer#registryAccess",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/level/ServerPlayer#sendSystemMessage",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/level/ServerPlayer#setItemSlot",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/network/ConfigurationTask$Type#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/network/ServerConfigurationPacketListenerImpl#addTask",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/network/ServerConfigurationPacketListenerImpl#completeTask",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/network/ServerGamePacketListenerImpl#connection",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/server/network/ServerGamePacketListenerImpl#getPlayer",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/server/packs/PackType#CLIENT_RESOURCES",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/packs/resources/SimpleJsonResourceReloadListener#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/packs/resources/SimpleJsonResourceReloadListener#prepare",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/permissions/PermissionSet#hasPermission",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/server/permissions/Permissions#COMMANDS_GAMEMASTER",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/server/players/PlayerList#getPlayerCount",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/server/players/PlayerList#getPlayers",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/sounds/SoundEvent#createVariableRangeEvent",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/sounds/SoundEvent#location",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/sounds/SoundEvents#UI_BUTTON_CLICK",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/sounds/SoundSource#PLAYERS",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/ARGB#black",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/util/ARGB#color",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/ARGB#linearLerp",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/ARGB#opaque",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/util/ARGB#white",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/ByIdMap#continuous",
+      "kind": "method",
+      "uses": 4
+    },
+    {
+      "java": "net/minecraft/util/ByIdMap$OutOfBoundsStrategy#CLAMP",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/ByIdMap$OutOfBoundsStrategy#WRAP",
+      "kind": "field",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/util/ExtraCodecs#VECTOR3F",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/ExtraCodecs#floatRange",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/util/ExtraCodecs#idResolverCodec",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/util/GsonHelper#parse",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/GsonHelper#writeValue",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/Mth#ceil",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/util/Mth#clampedLerp",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/Mth#cos",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/util/Mth#cube",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/Mth#equal",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/Mth#lerp",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/util/Mth#randomBetween",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/Mth#sin",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/RandomSource#createThreadLocalInstance",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/RandomSource#nextBoolean",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/RandomSource#nextDouble",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/RandomSource#nextFloat",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/StringRepresentable#fromEnum",
+      "kind": "method",
+      "uses": 6
+    },
+    {
+      "java": "net/minecraft/util/TriState#CODEC",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/TriState#DEFAULT",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/TriState#FALSE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/TriState#TRUE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/TriState#toBoolean",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/Util#fixedSize",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/util/Util#getMillis",
+      "kind": "method",
+      "uses": 5
+    },
+    {
+      "java": "net/minecraft/util/Util#ioPool",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/util/Util#make",
+      "kind": "method",
+      "uses": 5
+    },
+    {
+      "java": "net/minecraft/world/InteractionHand#asArm",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/Nameable#getDisplayName",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/effect/MobEffectUtil#hasWaterBreathing",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/Avatar#getRandom",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/Avatar#getX",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/Avatar#getY",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/Avatar#getZ",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/Avatar#level",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/world/entity/Entity#getName",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/Entity#getStringUUID",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/Entity#getType",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/Entity#getVisualRotationYInDegrees",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/Entity#hasControllingPassenger",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/Entity#yRotO",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/EntityTypes#ARMOR_STAND",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/EquipmentSlot#CHEST",
+      "kind": "field",
+      "uses": 6
+    },
+    {
+      "java": "net/minecraft/world/entity/EquipmentSlot#FEET",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/EquipmentSlot#HEAD",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/EquipmentSlot#LEGS",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/EquipmentSlotGroup#CHEST",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/HumanoidArm#RIGHT",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/HumanoidArm#getOpposite",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#blockPosition",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#getDeltaMovement",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#getItemBySlot",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#getMainArm",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#getPose",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#getUUID",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#getVehicle",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#getVisualRotationYInDegrees",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#handleDamageEvent",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#isSwinging",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#isUnderWater",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#level",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#playSound",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#position",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#swingState",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#tick",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#tickCount",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#walkAnimation",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#yBodyRot",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity#yBodyRotO",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity$SwingDescription#durationTicks",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity$SwingDescription#hand",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity$SwingState#currentSwing",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/LivingEntity$SwingState#ticks",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/Pose#CROUCHING",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/Pose#SLEEPING",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/WalkAnimationState#position",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/WalkAnimationState#speed",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/animal/camel/Camel#refuseToMove",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/animal/equine/AbstractHorse#getAge",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/animal/equine/AbstractHorse#getDeltaMovement",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/animal/equine/AbstractHorse#isSaddled",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/animal/pig/Pig#getAge",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/animal/pig/Pig#getDeltaMovement",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/decoration/ArmorStand#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/decoration/ArmorStand#brokenByAnything",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/decoration/ArmorStand#setItemSlot",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/world/entity/decoration/ArmorStand#swapItem",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/world/entity/decoration/Mannequin#getAttached",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/decoration/Mannequin#getUUID",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/decoration/Mannequin#level",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/decoration/Mannequin#setAttached",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/monster/Strider#getBbHeight",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/monster/Strider#walkAnimation",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/player/Player#isModelPartShown",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/player/Player#level",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/player/Player#setItemInHand",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/player/PlayerModelPart#JACKET",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/player/PlayerSkin#body",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/vehicle/boat/Boat#getRowingTime",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/entity/vehicle/minecart/Minecart#getDeltaMovement",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/ItemStack#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/ItemStack#addAttributeTooltips",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/ItemStack#forEachModifier",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/ItemStack#get",
+      "kind": "method",
+      "uses": 7
+    },
+    {
+      "java": "net/minecraft/world/item/ItemStack#has",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/ItemStack#isEmpty",
+      "kind": "method",
+      "uses": 4
+    },
+    {
+      "java": "net/minecraft/world/item/ItemStack#set",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/Items#IRON_BOOTS",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/Items#IRON_CHESTPLATE",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/Items#IRON_HELMET",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/Items#IRON_LEGGINGS",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/component/CustomData#copyTag",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/component/CustomData#update",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/component/ItemAttributeModifiers#ATTRIBUTE_MODIFIER_FORMAT",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/component/ResolvableProfile#createUnresolved",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/equipment/ArmorMaterial#assetId",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/equipment/Equippable#assetId",
+      "kind": "method",
+      "uses": 3
+    },
+    {
+      "java": "net/minecraft/world/item/equipment/Equippable#slot",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/equipment/trim/ArmorTrim#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/equipment/trim/TrimMaterials#AMETHYST",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/item/equipment/trim/TrimPatterns#COAST",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/level/Level#getBlockState",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/level/Level#getEntity",
+      "kind": "method",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/world/level/Level#isClientSide",
+      "kind": "method",
+      "uses": 4
+    },
+    {
+      "java": "net/minecraft/world/level/Level#playLocalSound",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/level/block/Block#popResource",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/level/block/Blocks#BUBBLE_COLUMN",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/level/block/state/BlockState#is",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/phys/Vec3#<init>",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/phys/Vec3#lengthSqr",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/phys/Vec3#subtract",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/phys/Vec3#x",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/phys/Vec3#y",
+      "kind": "field",
+      "uses": 2
+    },
+    {
+      "java": "net/minecraft/world/phys/Vec3#z",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/scores/DisplaySlot#LIST",
+      "kind": "field",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/scores/Objective#getRenderType",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/scores/Objective#numberFormatOrDefault",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/scores/PlayerTeam#formatNameForTeam",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/scores/ReadOnlyScoreInfo#formatValue",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/scores/ScoreHolder#fromGameProfile",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/scores/Scoreboard#getDisplayObjective",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/scores/Scoreboard#getPlayerScoreInfo",
+      "kind": "method",
+      "uses": 1
+    },
+    {
+      "java": "net/minecraft/world/scores/criteria/ObjectiveCriteria$RenderType#HEARTS",
+      "kind": "field",
+      "uses": 1
+    }
+  ],
+  "warnings": []
+}
